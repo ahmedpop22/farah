@@ -137,9 +137,12 @@
     background:linear-gradient(to top, rgba(8,4,8,.62), rgba(8,4,8,.22) 60%, rgba(8,4,8,.5))}
   .cell.withcap img{filter:saturate(1.05) brightness(.9) contrast(1.05)}
   .cell .bd{position:absolute; inset:-14%; background-size:cover; background-position:center;
-    filter:blur(18px) brightness(.34) saturate(1.25); transform:scale(1.15);
+    filter:blur(15px) brightness(.66) saturate(1.4); transform:scale(1.15);
     animation:bddrift 16s ease-in-out infinite alternate}
-  .cell.dark .bd{background:radial-gradient(circle at 50% 38%, #33121e 0%, #1a0a12 55%, #0d060b 100%)}
+  .cell:after{content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:linear-gradient(180deg, rgba(255,176,146,.12) 0%, rgba(120,30,60,.10) 55%, rgba(30,8,20,.28) 100%);
+    mix-blend-mode:soft-light}
+  .cell.dark .bd{background:radial-gradient(circle at 50% 38%, #5a2438 0%, #2c1220 55%, #170a12 100%)}
   .cell .bd video{width:100%; height:100%; object-fit:cover; display:block; opacity:.95}
   .cell img,.cell video{position:relative; z-index:1; width:100%; height:100%; object-fit:contain; display:block;
     filter:saturate(1.03) brightness(1.02) contrast(1.03)}
