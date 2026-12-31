@@ -200,6 +200,8 @@
    • الموسيقى:              assets/music.mp3   (حط ملف mp3 مكانه بنفس الاسم)
    • صفحات الصور:           كل سطر = صورة + الكلام اللي تحتها
                             حط الصور في assets/photos وبسّمها 1.jpg و2.jpg ...
+                            الصفحات 2..6 دلوقتي صور قلب جاهزة (assets/pages) — لما تيجي صورة حقيقية
+                            بس غيّر المسار في السطر بتاعها لـ assets/photos/رقم.jpg، مفيش أي حاجة تانية تتغير
    • القلب:                 صور وفيديوهات صغيرة جواه. الفيديوهات في assets/videos
                             وبنفس الشكل: { type:"video", src:"assets/videos/1.mp4" }
                             الصور في القلب أحسن تكون مربعة (assets/heart) عشان تبان من غير قص وحش
@@ -213,11 +215,11 @@ const SITE = {
 
   pages: [
     { photo: "assets/photos/1.jpg", text: "نص الليل في العربية، وانتي جنبي. مفيش أحلى من كده." },
-    { photo: "assets/photos/2.jpg", text: "ضحكتك أحلى حاجة في يومي، بتقلّب مودي في ثانية." },
-    { photo: "assets/photos/3.jpg", text: "أنا مش محتاج حاجة كبيرة عشان أكون مبسوط، محتاجك انتي وبس." },
-    { photo: "assets/photos/4.jpg", text: "كل صورة هنا وراها ذكرى، وأنا فاكر كل واحدة فيهم." },
-    { photo: "assets/photos/5.jpg", text: "وبحبك كل يوم أكتر من اللي قبله، بجد." },
-    { photo: "assets/photos/6.jpg", text: "ولو رجع بيا الزمن، هختارك انتي تاني." }
+    { photo: "assets/pages/2.jpg", text: "كل حاجة حلوة في حياتي بتبدأ منك." },
+    { photo: "assets/pages/3.jpg", text: "وجودك جنبي بيخلّي أي يوم صعب يعدّي." },
+    { photo: "assets/pages/4.jpg", text: "بحبك بحب مالوش وصف، بجد." },
+    { photo: "assets/pages/5.jpg", text: "وأنا مبسوط إنك انتي اللي معايا." },
+    { photo: "assets/pages/6.jpg", text: "وعايز أفضل جنبك على طول." }
   ],
 
   // كل عنصر في القلب ليه جملته: الكلام بيتطلع واحدة واحدة فوق القلب
@@ -228,7 +230,9 @@ const SITE = {
     { type: "heart", src: "assets/hearts/2.jpg",  text: "ساكنة في قلبي" },
     { type: "video", src: "assets/videos/2.mp4",  pos: "50% 20%", text: "راسي على كتفك والدنيا ساكتة" },
     { type: "heart", src: "assets/hearts/3.jpg",  text: "إنتي الدفا" },
-    { type: "heart", src: "assets/hearts/4.jpg",  text: "وأنا ليكي" }
+    { type: "heart", src: "assets/hearts/4.jpg",  text: "وأنا ليكي" },
+    { type: "heart", src: "assets/hearts/5.jpg",  text: "دايماً معاك" },
+    { type: "heart", src: "assets/hearts/6.jpg",  text: "حبيبتي" }
   ]
 };
 /* ================== خلاص، متلمسش حاجة تحت السطر ده ================== */
