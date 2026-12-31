@@ -210,7 +210,7 @@ const SITE = {
   music: "assets/music.mp3",
 
   pages: [
-    { photo: "assets/photos/1.jpg", text: "من أول يوم شوفتك فيه، حسّيت إن الدنيا بقت أحلى." },
+    { photo: "assets/photos/1.jpg", text: "نص الليل في العربية، وانتي جنبي. مفيش أحلى من كده." },
     { photo: "assets/photos/2.jpg", text: "ضحكتك أحلى حاجة في يومي، بتقلّب مودي في ثانية." },
     { photo: "assets/photos/3.jpg", text: "أنا مش محتاج حاجة كبيرة عشان أكون مبسوط، محتاجك انتي وبس." },
     { photo: "assets/photos/4.jpg", text: "كل صورة هنا وراها ذكرى، وأنا فاكر كل واحدة فيهم." },
@@ -218,16 +218,14 @@ const SITE = {
     { photo: "assets/photos/6.jpg", text: "ولو رجع بيا الزمن، هختارك انتي تاني." }
   ],
 
-  // الجمل اللي بتطلع واحدة واحدة فوق القلب
-  captions: ["قلبي بيتك", "دايماً معاك", "إنتي راحتي", "وأنا ليكي"],
-
+  // كل عنصر في القلب ليه جملته: الكلام بيتطلع واحدة واحدة فوق القلب
   heart: [
-    { type: "photo", src: "assets/heart/1.jpg",   pos: "50% 45%" },
+    { type: "photo", src: "assets/heart/1.jpg",   pos: "50% 45%", text: "قربك أحلى حاجة في الليل" },
     { type: "heart", src: "assets/hearts/1.jpg",  text: "قلبي بيتك" },
-    { type: "video", src: "assets/videos/1.mp4",  pos: "50% 18%" },
-    { type: "heart", src: "assets/hearts/2.jpg",  text: "دايماً معاك" },
-    { type: "video", src: "assets/videos/2.mp4",  pos: "50% 20%" },
-    { type: "heart", src: "assets/hearts/3.jpg",  text: "إنتي راحتي" },
+    { type: "video", src: "assets/videos/1.mp4",  pos: "50% 18%", text: "ضحكتك بتعدّي اليوم كله" },
+    { type: "heart", src: "assets/hearts/2.jpg",  text: "ساكنة في قلبي" },
+    { type: "video", src: "assets/videos/2.mp4",  pos: "50% 20%", text: "راسي على كتفك والدنيا ساكتة" },
+    { type: "heart", src: "assets/hearts/3.jpg",  text: "إنتي الدفا" },
     { type: "heart", src: "assets/hearts/4.jpg",  text: "وأنا ليكي" }
   ]
 };
@@ -367,7 +365,7 @@ function goPage(i){
 
 let whisperTimer = null, whisperIdx = -1;
 function startWhisper(){
-  const list = SITE.captions || [];
+  const list = (SITE.heart || []).map(function(m){ return m.text; }).filter(Boolean);
   const el = document.getElementById("whisper");
   if (!list.length || !el) return;
   function step(){
