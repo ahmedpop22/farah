@@ -140,6 +140,7 @@
     filter:blur(18px) brightness(.34) saturate(1.25); transform:scale(1.15);
     animation:bddrift 16s ease-in-out infinite alternate}
   .cell.dark .bd{background:radial-gradient(circle at 50% 38%, #33121e 0%, #1a0a12 55%, #0d060b 100%)}
+  .cell .bd video{width:100%; height:100%; object-fit:cover; display:block; opacity:.95}
   .cell img,.cell video{position:relative; z-index:1; width:100%; height:100%; object-fit:contain; display:block;
     filter:saturate(1.03) brightness(1.02) contrast(1.03)}
   @keyframes bddrift{from{transform:scale(1.12)}to{transform:scale(1.2)}}
@@ -312,7 +313,14 @@ for (let i = 0; i < total; i++){
   c.className = "cell";
   const bd = document.createElement("div");
   bd.className = "bd";
-  if (m.type === "video"){ c.classList.add("dark"); } else { bd.style.backgroundImage = 'url("' + m.src + '")'; }
+  if (m.type === "video"){
+    c.classList.add("dark");
+    const bv = document.createElement("video");
+    bv.src = m.src; bv.muted = true; bv.loop = true; bv.autoplay = true;
+    bv.playsInline = true; bv.setAttribute("playsinline", ""); bv.setAttribute("muted", "");
+    bv.preload = "auto"; bv.setAttribute("aria-hidden", "true");
+    bd.appendChild(bv);
+  } else { bd.style.backgroundImage = 'url("' + m.src + '")'; }
   c.appendChild(bd);
   if (m.type === "video"){
     const v = document.createElement("video");
